@@ -1,0 +1,58 @@
+{
+  "name": "scrum-work-items",
+  "displayName": "SCRUM Work Items Generator",
+  "description": "Generate Azure DevOps work items from natural language descriptions using Copilot Chat",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marukoRoburesu/vsc-scrum-wit-planner.git"
+  },
+  "publisher": "marukoRoburesu",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Chat"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "scrum-work-items.scrum",
+        "name": "scrum",
+        "fullName": "SCRUM Work Items Generator",
+        "description": "Generate Azure DevOps User Stories, PBIs, and Tasks from descriptions",
+        "isSticky": false,
+        "commands": [
+          {
+            "name": "minimal",
+            "description": "Generate work items with minimal fields (Title, Description, Acceptance Criteria)"
+          },
+          {
+            "name": "comprehensive",
+            "description": "Generate work items with all fields including Area Path, Sprint, Dependencies, Risk notes"
+          },
+          {
+            "name": "csv",
+            "description": "Output work items in Azure DevOps CSV import format"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0"
+  }
+}
